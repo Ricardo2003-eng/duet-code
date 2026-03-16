@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DUET CODE - Soluções em Programação</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-light: #f8fafc;
+      --text-light: #1e293b;
+      --bg-dark: #0f172a;
+      --text-dark: #f1f5f9;
+      --primary: #0ea5e9;
+      --secondary: #020617;
+      --accent: #38bdf8;
+      --gradient: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      --glass: rgba(255, 255, 255, 0.8);
+      --glass-dark: rgba(30, 41, 59, 0.7);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Navbar/Header Moderno */
+    header {
+      background: var(--gradient);
+      color: #fff;
+      padding: 120px 20px 100px;
+      text-align: center;
+      position: relative;
+      clip-path: ellipse(150% 100% at 50% 0%);
+    }
+
+    header h1 {
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: -2px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      font-weight: 300;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    #theme-toggle {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 100;
+    }
+
+    section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    h2.section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    /* Grid de Serviços */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-bottom: 80px;
+    }
+
+    .service-card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 24px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+      border: 1px solid rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px -10px rgba(14, 165, 233, 0.2);
+      border-color: var(--primary);
+    }
+
+    .service-card h3 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+    }
+
+    /* Card de Contato Estilizado */
+    .contact-card {
+      background: var(--secondary);
+      color: white;
+      border-radius: 30px;
+      padding: 60px 40px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .contact-links a {
+      text-decoration: none;
+      padding: 15px 30px;
+      border-radius: 15px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-mail { background: #fff; color: var(--secondary); }
+    .btn-whats { background: #25d366; color: white; }
+
+    .contact-links a:hover {
+      transform: scale(1.05);
+      filter: brightness(1.1);
+    }
+
+    footer {
+      padding: 50px 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    /* Dark Mode Overrides */
+    body.dark-mode {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    body.dark-mode .service-card {
+      background: #1e293b;
+      border-color: rgba(255,255,255,0.05);
+    }
+
+    body.dark-mode #theme-toggle {
+      background: var(--glass-dark);
+      color: white;
+    }
+
+    /* Animação de Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease-out;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <button id="theme-toggle">🌓 Mudar Tema</button>
+    <h1>DUET CODE</h1>
+    <p>Transformando ideias em código de alta performance. Experiências digitais sob medida para o seu negócio.</p>
+  </header>
+
+  <section>
+    <h2 class="section-title">Nossas Soluções</h2>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <h3>Sistemas Web</h3>
+        <p>Desenvolvimento robusto com interfaces intuitivas e foco em escalabilidade.</p>
+      </div>
+      <div class="service-card reveal">
+        <h3>E-commerce</h3>
+        <p>Lojas virtuais otimizadas para conversão e gestão simplificada de produtos.</p>
+      </div>
+      <div class="service-card reveal">
+        <h3>Apps Mobile</h3>
+        <p>Sua empresa na palma da mão com aplicativos nativos e híbridos modernos.</p>
+      </div>
+      <div class="service-card reveal">
+        <h3>Integração de APIs</h3>
+        <p>Conectamos seus serviços favoritos para automatizar o fluxo de dados.</p>
+      </div>
+      <div class="service-card reveal">
+        <h3>Consultoria Tech</h3>
+        <p>Análise estratégica para modernizar a infraestrutura tecnológica da sua empresa.</p>
+      </div>
+      <div class="service-card reveal">
+        <h3>Design de Interface</h3>
+        <p>Foco total em UX/UI para garantir que seu usuário tenha a melhor experiência.</p>
+      </div>
+    </div>
+
+    <div class="contact-card reveal">
+      <h2>Vamos construir algo incrível?</h2>
+      <p>Estamos prontos para tirar seu projeto do papel.</p>
+      <div class="contact-links">
+        <a href="mailto:duetcode1@gmail.com" class="btn-mail">✉️ E-mail</a>
+        <a href="https://wa.me/5533991125404" target="_blank" class="btn-whats">📱 WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 DUET CODE | Ricardo Augusto & Lucas Felix</p>
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById('theme-toggle');
+    const body = document.body;
+
+    // Dark Mode Logic
+    toggleBtn.addEventListener('click', () => {
+      body.classList.toggle('dark-mode');
+      const isDark = body.classList.contains('dark-mode');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    if (localStorage.getItem('theme') === 'dark') {
+      body.classList.add('dark-mode');
+    }
+
+    // Scroll Reveal Logic
+    const reveal = () => {
+      const reveals = document.querySelectorAll('.reveal');
+      reveals.forEach(el => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        const elementVisible = 100;
+        if (elementTop < windowHeight - elementVisible) {
+          el.classList.add('active');
+        }
+      });
+    };
+
+    window.addEventListener('scroll', reveal);
+    window.addEventListener('load', reveal);
+  </script>
+
+</body>
+</html>
